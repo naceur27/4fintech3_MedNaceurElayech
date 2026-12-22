@@ -22,7 +22,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    image: ${DOCKERHUB_USER:-mednaceur}/mednaceur_4fintech3_devopsprojet:latest
+    image: ${DOCKERHUB_USER:-naceur27}/mednaceur_4fintech3_devopsprojet:latest
     container_name: gestion-projets-backend
     restart: unless-stopped
     depends_on:
@@ -33,7 +33,7 @@ services:
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: root
     ports:
-      - "8080:8080"
+      - "8081:8080"
     networks:
       - devops-net
 
@@ -41,7 +41,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    image: ${DOCKERHUB_USER:-mednaceur}/mednaceur_4fintech3_devopsprojet-frontend:latest
+    image: ${DOCKERHUB_USER:-naceur27}/mednaceur_4fintech3_devopsprojet-frontend:latest
     container_name: gestion-projets-frontend
     restart: unless-stopped
     depends_on:

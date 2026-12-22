@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKERHUB_USER   = 'mednaceur' // Replace with your Docker Hub username if different
+        DOCKERHUB_USER   = 'naceur27'
         BACKEND_IMAGE    = "${DOCKERHUB_USER}/mednaceur_4fintech3_devopsprojet"
         FRONTEND_IMAGE   = "${DOCKERHUB_USER}/mednaceur_4fintech3_devopsprojet-frontend"
         IMAGE_TAG        = "${env.BUILD_NUMBER}"
@@ -19,7 +19,7 @@ pipeline {
         stage('Build & Test Backend') {
             steps {
                 dir('backend') {
-                    sh 'mvn clean test package'
+                    sh 'chmod +x mvnw && ./mvnw clean test package -Djava.net.preferIPv4Stack=true'
                 }
             }
             post {
@@ -33,7 +33,7 @@ pipeline {
             steps {
                 dir('backend') {
                     withSonarQubeEnv('SonarQube') {
-                        sh "mvn sonar:sonar -Dsonar.projectKey=${SONAR_PROJECT} -Dsonar.projectName=${SONAR_PROJECT}"
+                        sh "./mvnw sonar:sonar -Dsonar.projectKey=${SONAR_PROJECT} -Dsonar.projectName=${SONAR_PROJECT} -Dsonar.login=\${SONAR_AUTH_TOKEN} -Djava.net.preferIPv4Stack=true"
                     }
                 }
             }
@@ -41,10 +41,7 @@ pipeline {
 
         stage('Build Frontend') {
             steps {
-                dir('frontend') {
-                    sh 'npm ci'
-                    sh 'npm run build'
-                }
+                sh "docker build -t ${FRONTEND_IMAGE}:${IMAGE_TAG} -t ${FRONTEND_IMAGE}:latest ./frontend"
             }
         }
 
@@ -58,7 +55,6 @@ pipeline {
                         docker push ${BACKEND_IMAGE}:${IMAGE_TAG}
                         docker push ${BACKEND_IMAGE}:latest
 
-                        docker build -t ${FRONTEND_IMAGE}:${IMAGE_TAG} -t ${FRONTEND_IMAGE}:latest ./frontend
                         docker push ${FRONTEND_IMAGE}:${IMAGE_TAG}
                         docker push ${FRONTEND_IMAGE}:latest
                     '''

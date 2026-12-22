@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: mednaceur/mednaceur_4fintech3_devopsprojet-frontend:latest
+          image: naceur27/mednaceur_4fintech3_devopsprojet-frontend:latest
           ports:
             - containerPort: 80
 ---

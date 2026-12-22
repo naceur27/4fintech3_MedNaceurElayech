@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: mednaceur/mednaceur_4fintech3_devopsprojet:latest
+          image: naceur27/mednaceur_4fintech3_devopsprojet:latest
           ports:
             - containerPort: 8080
           env:
