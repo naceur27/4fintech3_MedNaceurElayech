@@ -64,7 +64,10 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                sh 'docker compose up -d --build'
+                sh '''
+                    docker rm -f gestion-projets-mysql gestion-projets-backend gestion-projets-frontend gestion-projets-prometheus gestion-projets-grafana || true
+                    docker compose up -d --build
+                '''
                 // If deploying to Kubernetes instead of Docker Compose, uncomment:
                 // sh 'kubectl apply -f k8s/'
             }
