@@ -77,17 +77,19 @@ pipeline {
     post {
         success {
             echo "Pipeline succeeded for build #${env.BUILD_NUMBER}"
-            // Uncomment after configuring SMTP in Jenkins:
-            // mail to: 'your-email@esprit.tn',
-            //      subject: "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-            //      body: "Build #${env.BUILD_NUMBER} succeeded: ${env.BUILD_URL}"
+            emailext(
+                to: 'naceurayech45@gmail.com',
+                subject: "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: "Build #${env.BUILD_NUMBER} succeeded!\nCheck console output at: ${env.BUILD_URL}"
+            )
         }
         failure {
             echo "Pipeline failed for build #${env.BUILD_NUMBER}"
-            // Uncomment after configuring SMTP in Jenkins:
-            // mail to: 'your-email@esprit.tn',
-            //      subject: "FAILURE: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-            //      body: "Build #${env.BUILD_NUMBER} failed: ${env.BUILD_URL}"
+            emailext(
+                to: 'naceurayech45@gmail.com',
+                subject: "FAILURE: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: "Build #${env.BUILD_NUMBER} failed.\nCheck console output at: ${env.BUILD_URL}"
+            )
         }
     }
 }
