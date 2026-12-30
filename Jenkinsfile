@@ -78,7 +78,7 @@ pipeline {
         success {
             echo "Pipeline succeeded for build #${env.BUILD_NUMBER}"
             emailext(
-                to: 'naceurayech45@gmail.com',
+                to: 'thisnaceur27@gmail.com',
                 subject: "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                 body: "Build #${env.BUILD_NUMBER} succeeded!\nCheck console output at: ${env.BUILD_URL}"
             )
@@ -86,7 +86,7 @@ pipeline {
         failure {
             echo "Pipeline failed for build #${env.BUILD_NUMBER}"
             emailext(
-                to: 'naceurayech45@gmail.com',
+                to: 'thisnaceur27@gmail.com',
                 subject: "FAILURE: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                 body: "Build #${env.BUILD_NUMBER} failed.\nCheck console output at: ${env.BUILD_URL}"
             )
